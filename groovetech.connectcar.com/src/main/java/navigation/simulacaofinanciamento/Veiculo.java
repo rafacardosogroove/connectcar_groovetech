@@ -17,12 +17,12 @@ public class Veiculo {
 // ============================
 
 	private static final String TXT_PLACA_DO_VEICULO = "placa"; // id
-	private static final String CKB_NAO_TENHO_ACESSO_PLACA = "/html/body/div[4]/div/div/div[2]/div[1]/div[1]/div[1]/label/div/div/div/div/label/input"; // id
+	private static final String CKB_NAO_TENHO_ACESSO_PLACA = "//label[contains(., 'Não tenho acesso')]//input[@type='checkbox']"; // id
 	private static final String BTN_PROXIMO_PASSO = "//button[contains(text(), 'Próximo passo')]"; // xpath
 
 // ___________________________________
 
-	public static void simulacaoFinanciamento(StartParameters params, LocalVariables lv) throws Throwable {
+	public static void preencheFormVeiculo(StartParameters params, LocalVariables lv) throws Throwable {
 
 		Thread.sleep(3000);
 
@@ -34,17 +34,17 @@ public class Veiculo {
 		Evidence.evidenceResult(params, lv);
 
 		// Lógica baseada na sua regra: S = Preenche Placa / N = Marca Checkbox
-		if ("S".equalsIgnoreCase(params.getTableLine()[11])) {
+		if ("S".equalsIgnoreCase(params.getTableLine()[10])) {
 
 		    // 1. Decisão do tipo de placa (Coluna 12)
-		    if ("S".equalsIgnoreCase(params.getTableLine()[12])) {
+		    if ("S".equalsIgnoreCase(params.getTableLine()[11])) {
 		        lv.setRobotValueFild(Generators.generateMercosulPlate());
 		    } 
-		    else if ("N".equalsIgnoreCase(params.getTableLine()[12])) {
+		    else if ("N".equalsIgnoreCase(params.getTableLine()[11])) {
 		        lv.setRobotValueFild(Generators.generateOldPlate());
 		    } 
 		    else {
-		        lv.setRobotValueFild(params.getTableLine()[12]); // Valor customizado da massa
+		        lv.setRobotValueFild(params.getTableLine()[11]); // Valor customizado da massa
 		    }
 
 		    // 2. Preenchimento do campo de texto

@@ -12,27 +12,27 @@ import commons.start.StartParameters;
 public class Endereco {
 
     // ELEMENTOS DA TELA
-    private static final String TXT_CEP = "cep"; // id
+    private static final String TXT_CEP = "//input[@type='tel' and @maxlength='9']"; // id
     private static final String TOGGLE_NAO_SEI_CEP = "//label[contains(., 'Não sei o meu CEP')]"; // xpath
     private static final String TXT_RUA = "logradouro"; // id (ajustar conforme inspecionar)
     private static final String TXT_BAIRRO = "bairro"; // id
     private static final String TXT_CIDADE = "cidade"; // id
     private static final String TXT_ESTADO = "uf"; // id
-    private static final String TXT_NUMERO = "numero"; // id
-    private static final String TXT_COMPLEMENTO = "complemento"; // id
+    private static final String TXT_NUMERO = "//input[@placeholder='Digite seu número']"; // id
+    private static final String TXT_COMPLEMENTO = "//input[@placeholder='Ex: Casa 2']"; // id
     private static final String BTN_PROXIMO_PASSO = "//button[contains(text(), 'Próximo passo')]"; // xpath
 
     public static void preencherEndereco(StartParameters params, LocalVariables lv) throws Throwable {
 
         Thread.sleep(3000);
         Pdf.insertCurrentUrl(params);
-        WaitingAction.waitElementReady(params, By.id(TXT_CEP));
+       // WaitingAction.waitElementReady(params, By.xpath(TXT_CEP));
 
         lv.setRobotMessage("Tela Endereço");
         Evidence.evidenceResult(params, lv);
 
         // COLUNA 13: S = Clicar em "Não sei o meu CEP" / N = Usar CEP normal
-        if ("S".equalsIgnoreCase(params.getTableLine()[13])) {
+        if ("S".equalsIgnoreCase(params.getTableLine()[12])) {
 
             // Ativa o modo manual via SetValues (Ação de clique)
             SetValues.setValores(params, lv, "Toggle Não sei meu CEP", "xpath", TOGGLE_NAO_SEI_CEP, 
@@ -49,13 +49,16 @@ public class Endereco {
         } else {
             // Fluxo Normal: CEP
             // Se a coluna 14 for 'S' gera aleatório, se não usa o valor da massa
-            if ("S".equalsIgnoreCase(params.getTableLine()[14])) {
+            if ("S".equalsIgnoreCase(params.getTableLine()[13])) {
                 lv.setRobotValueFild(Generators.generateCEP());
             } else {
-                lv.setRobotValueFild(params.getTableLine()[14]);
+                lv.setRobotValueFild(params.getTableLine()[13]);
             }
 
-            SetValues.setValores(params, lv, "Campo CEP", "id", TXT_CEP, lv.getRobotValueFild(), "sendKeys", "Erro CEP");
+            SetValues.setValores(params, lv, "Campo CEP", "xpath", TXT_CEP, "Clique efetuado", "click", "Erro CEP");
+
+            System.out.println(lv.getRobotValueFild());
+            SetValues.setValores(params, lv, "Campo CEP", "xpath", TXT_CEP, "11740508", "sendKeys", "Erro CEP");
             
             // Pausa para o carregamento automático do endereço (ViaCEP/API interna)
             Thread.sleep(3000);
@@ -69,15 +72,37 @@ public class Endereco {
         } else {
             lv.setRobotValueFild(params.getTableLine()[15]);
         }
-        SetValues.setValores(params, lv, "Número", "id", TXT_NUMERO, lv.getRobotValueFild(), "sendKeys", "Erro Número");
+        SetValues.setValores(params, lv, "Número", "xpath", TXT_NUMERO, lv.getRobotValueFild(), "sendKeys", "Erro Número");
 
         // Complemento (Coluna 16)
-        SetValues.setValores(params, lv, "Complemento", "id", TXT_COMPLEMENTO, params.getTableLine()[16], "sendKeys", "Erro Complemento");
+        SetValues.setValores(params, lv, "Complemento", "xpath", TXT_COMPLEMENTO, params.getTableLine()[16], "sendKeys", "Erro Complemento");
 
         lv.setRobotMessage("Endereço preenchido com sucesso");
         Evidence.evidenceResult(params, lv);
 
-        // Botão Próximo Passo
-        SetValues.setValores(params, lv, "Próximo Passo", "xpath", BTN_PROXIMO_PASSO, "Clique efetuado", "click", "Erro ao avançar");
+//        // Botão Próximo Passo
+//        SetValues.setValores(params, lv, "Próximo Passo", "xpath", BTN_PROXIMO_PASSO, "Clique efetuado", "click", "Erro ao avançar");
+//        
+        
+        
+    	// Marca o checkbox não tenho acesso a placa do veiculo
+		SetValues.setValores(params, lv, "Próximo Passo", // Descrição funcional do campo
+				"xpath", // Tipo de identificador
+				BTN_PROXIMO_PASSO, // Identificador do elemento
+				"Clique efetuado com sucesso", // Valor a ser digitado
+				"click", // Ação executada
+				"Falha ao localizar o elemento");
+
+		// Seta valor legenda imagem tela Endereço
+		lv.setRobotMessage("Tela Financeiro");
+
+		// Captura evidência após a tentativa de login
+		Evidence.evidenceResult(params, lv);
+
+        
+        
+        
+        
+        
     }
 }

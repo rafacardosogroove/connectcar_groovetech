@@ -20,7 +20,7 @@ public class Main {
 	public static void main(String[] args) throws Throwable {
 
 		
-		playTransformationSound.playTransformationSound();
+	//	playTransformationSound.playTransformationSound();
 
 		
 		String teste = Generators.generateBirthDate();

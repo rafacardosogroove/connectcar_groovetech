@@ -2,6 +2,8 @@ package commons.generators;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
@@ -101,12 +103,18 @@ public class Generators {
 	
 	
 	public static String generateCEP() {
-	    // Gera um CEP aleatório de SP como exemplo (01000-000 até 05000-000)
-	    int prefixo = randomInt(1000, 5000);
-	    int sufixo = randomInt(100, 999);
-	    return "0" + prefixo + sufixo;
+	    List<String> cepsValidos = Arrays.asList(
+	        "01001-000", "01310-100", "04571-010", "02033-000", "05407-002",
+	        "08210-040", "01202-001", "03178-200", "04001-001", "05001-000",
+	        "01153-000", "04101-300", "03012-000", "02011-000", "05508-000",
+	        "08010-000", "09010-000", "11010-000", "12245-000", "13010-000",
+	        "14010-000", "15010-000", "16010-000", "17010-000", "18010-000",
+	        "19010-000", "06010-000", "07010-000", "04533-010", "01414-001"
+	    );
+
+	    Random random = new Random();
+	    return cepsValidos.get(random.nextInt(cepsValidos.size()));
 	}
-	
 
 	public static String generateMotherName() {
 		// 1. Lista de nomes femininos comuns

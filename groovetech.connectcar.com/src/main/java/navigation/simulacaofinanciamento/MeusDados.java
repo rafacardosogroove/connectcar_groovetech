@@ -25,7 +25,7 @@ public class MeusDados {
 
 	// ___________________________________
 
-	public static void simulacaoFinanciamento(StartParameters params, LocalVariables lv) throws Throwable {
+	public static void preencheFormMeusDados(StartParameters params, LocalVariables lv) throws Throwable {
 
 		
 		Thread.sleep(3000);
@@ -94,6 +94,11 @@ public class MeusDados {
 		// Captura evidência após a tentativa de login
 		Evidence.evidenceResult(params, lv);
 
+		
+		
+		
+		
+		
 		
 		
 		

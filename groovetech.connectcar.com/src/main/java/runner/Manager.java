@@ -7,8 +7,11 @@ import commons.start.LocalVariables;
 import commons.start.StartParameters;
 import commons.utils.CapturaData;
 import commons.utils.Folders;
+import navigation.simulacaofinanciamento.Endereco;
+import navigation.simulacaofinanciamento.Financeiro;
 import navigation.simulacaofinanciamento.Login;
 import navigation.simulacaofinanciamento.MeusDados;
+import navigation.simulacaofinanciamento.Veiculo;
 
 import java.io.IOException;
 
@@ -79,7 +82,11 @@ public class Manager {
 		
 		Browser.openUrl(params);
 		Login.preencheLogin(params, lv);
-		MeusDados.simulacaoFinanciamento(params, lv);
+		MeusDados.preencheFormMeusDados(params, lv);
+		Veiculo.preencheFormVeiculo(params, lv);
+		Endereco.preencherEndereco(params, lv);
+		Financeiro.simulacaoFinanceiro(params, lv);
+		
 	
 	}
 
